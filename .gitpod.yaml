@@ -1,0 +1,10 @@
+tasks:
+  - name: Setup PHP
+    init: |
+      sudo apt update
+      sudo apt install -y nginx php8.5-fpm mysql-server
+      sudo service mysql start
+      sudo service nginx start
+ports:
+  - port: 80
+    onOpen: open-preview
